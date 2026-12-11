@@ -1,0 +1,9 @@
+<b:if cond='data:view.isMultipleItems and not data:view.search.query or data:view.isLayoutMode'>
+<b:section id='beforeListing' showaddelement='yes' maxwidgets='1'>
+  <b:widget id='HTML2' title='Listing top slot' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+</b:if>

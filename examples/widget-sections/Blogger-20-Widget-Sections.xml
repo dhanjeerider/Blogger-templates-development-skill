@@ -1,0 +1,272 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE html>
+<html b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true'
+      xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b'
+      xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta name='viewport' content='width=device-width, initial-scale=1'/>
+  <b:include data='blog' name='all-head-content'/>
+  <title><data:view.title.escaped/></title>
+  <b:skin><![CDATA[
+    :root { color-scheme: light dark; }
+    :root[data-color-mode='light'] { color-scheme: light; }
+    :root[data-color-mode='dark'] { color-scheme: dark; }
+    [hidden] { display: none !important; }
+    input, button { font: inherit; }
+  ]]></b:skin>
+</head>
+<body>
+<b:if cond='data:view.isLayoutMode'>
+<b:section id='layoutMedia' showaddelement='no' maxwidgets='1'>
+  <b:widget id='Image1' locked='false' title='Upload image' type='Image' visible='true'/>
+</b:section>
+</b:if>
+<header>
+<b:section id='siteBrand' showaddelement='no' maxwidgets='1'>
+  <b:widget id='Header1' locked='true' title='Site header' type='Header' visible='true'/>
+</b:section>
+<b:section id='headerUtilities' showaddelement='yes' maxwidgets='2'>
+  <b:widget id='HTML1' title='Search' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <form action='/search' method='get' role='search'>
+    <label for='widgetSearchQuery'>Search</label>
+    <input id='widgetSearchQuery' name='q' type='search'/>
+    <button type='submit'>Search</button>
+  </form>
+  <button type='button' aria-pressed='false' data-theme-toggle='true' hidden='hidden'>Dark mode</button>
+    </b:includable>
+  </b:widget>
+  <b:widget id='LinkList1' locked='false' title='Utility links' type='LinkList' visible='true'/>
+</b:section>
+<b:section id='primaryNavigation' showaddelement='yes' maxwidgets='1'>
+  <b:widget id='LinkList2' locked='false' title='Main menu' type='LinkList' visible='true'/>
+</b:section>
+</header>
+<main id='main'>
+<b:if cond='data:view.isHomepage or data:view.isLayoutMode'>
+<b:section id='homeFeatured' showaddelement='yes' maxwidgets='1'>
+  <b:widget id='FeaturedPost1' locked='false' title='Featured post' type='FeaturedPost' visible='true'/>
+</b:section>
+</b:if>
+<b:if cond='data:view.isMultipleItems and not data:view.search.query or data:view.isLayoutMode'>
+<b:section id='beforeListing' showaddelement='yes' maxwidgets='1'>
+  <b:widget id='HTML2' title='Listing top slot' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+</b:if>
+<b:if cond='data:view.isPost or data:view.isLayoutMode'>
+<b:section id='beforeArticle' showaddelement='yes' maxwidgets='1'>
+  <b:widget id='HTML3' title='Before article' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+</b:if>
+<b:section id='primaryContent' showaddelement='no' maxwidgets='1'>
+  <b:widget id='Blog1' locked='true' title='Blog posts' type='Blog' visible='true'/>
+</b:section>
+<b:if cond='data:view.isPost or data:view.isLayoutMode'>
+<b:section id='articleAdTop' showaddelement='yes' maxwidgets='1'>
+  <b:widget id='HTML4' title='Article slot A' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+</b:if>
+<b:if cond='data:view.isPost or data:view.isLayoutMode'>
+<b:section id='articleAdMiddle' showaddelement='yes' maxwidgets='1'>
+  <b:widget id='HTML5' title='Article slot B' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+</b:if>
+<b:if cond='data:view.isPost or data:view.isLayoutMode'>
+<b:section id='articleRelated' showaddelement='yes' maxwidgets='1'>
+  <b:widget id='HTML6' title='Related posts' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <div data-feed-kind='related' hidden='hidden'>
+    <h2>Related posts</h2>
+    <ul data-feed-list='related'></ul>
+  </div>
+    </b:includable>
+  </b:widget>
+</b:section>
+</b:if>
+<b:if cond='data:view.isPost or data:view.isLayoutMode'>
+<b:section id='articleAdBottom' showaddelement='yes' maxwidgets='2'>
+  <b:widget id='HTML7' title='Article slot C' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML8' title='Article slot D' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+</b:if>
+<b:if cond='data:view.isMultipleItems and not data:view.search.query or data:view.isLayoutMode'>
+<b:section id='afterListing' showaddelement='yes' maxwidgets='1'>
+  <b:widget id='HTML9' title='Listing bottom slot' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+</b:if>
+</main>
+<b:if cond='not data:view.isError or data:view.isLayoutMode'>
+<aside aria-label='Sidebar'>
+<b:section id='sidebarDiscovery' showaddelement='yes' maxwidgets='7'>
+  <b:widget id='PopularPosts1' locked='false' title='Popular posts' type='PopularPosts' visible='true'/>
+  <b:widget id='Label1' locked='false' title='Categories' type='Label' visible='true'/>
+  <b:widget id='Label2' locked='false' title='Topics' type='Label' visible='true'/>
+  <b:widget id='BlogArchive1' locked='false' title='Archive' type='BlogArchive' visible='true'/>
+  <b:widget id='HTML10' title='Recent posts' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <div data-feed-kind='recent' hidden='hidden'>
+    <h2>Recent posts</h2>
+    <ul data-feed-list='recent'></ul>
+  </div>
+    </b:includable>
+  </b:widget>
+</b:section>
+<b:section id='sidebarSticky' showaddelement='yes' maxwidgets='3'>
+  <b:widget id='HTML11' title='Sidebar slot' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+</aside>
+</b:if>
+<footer>
+<b:section id='footerAbout' showaddelement='yes' maxwidgets='2'>
+  <b:widget id='HTML12' title='About' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+<b:section id='footerLinks' showaddelement='yes' maxwidgets='2'>
+  <b:widget id='LinkList3' locked='false' title='Useful links' type='LinkList' visible='true'/>
+</b:section>
+<b:section id='footerSocial' showaddelement='yes' maxwidgets='2'>
+  <b:widget id='LinkList4' locked='false' title='Social links' type='LinkList' visible='true'/>
+</b:section>
+<b:section id='footerNewsletter' showaddelement='yes' maxwidgets='1'>
+  <b:widget id='HTML13' title='Newsletter embed' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+<b:section id='footerMeta' showaddelement='yes' maxwidgets='2'>
+  <b:widget id='HTML14' title='Site footer' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <p><data:blog.title/></p>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML15' title='Optional footer utilities' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+</footer>
+<script type='text/javascript'>
+//<![CDATA[
+(() => {
+  'use strict';
+  const toggle = document.querySelector('[data-theme-toggle]');
+  if (toggle) {
+    const key = 'blogger-widget-starter-mode';
+    try {
+      const saved = localStorage.getItem(key);
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.colorMode = saved;
+    } catch (_) {}
+    const dark = () => document.documentElement.dataset.colorMode
+      ? document.documentElement.dataset.colorMode === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const sync = () => toggle.setAttribute('aria-pressed', String(dark()));
+    toggle.hidden = false;
+    sync();
+    toggle.addEventListener('click', () => {
+      document.documentElement.dataset.colorMode = dark() ? 'light' : 'dark';
+      try { localStorage.setItem(key, document.documentElement.dataset.colorMode); } catch (_) {}
+      sync();
+    });
+  }
+
+  const pageURL = new URL(location.href);
+  const canonical = document.querySelector('link[rel="canonical"]');
+  function sameBlogURL(value) {
+    if (!value || typeof value !== 'string') return null;
+    try {
+      const url = new URL(value, pageURL.origin);
+      return url.origin === pageURL.origin && /^https?:$/.test(url.protocol) ? url : null;
+    } catch (_) { return null; }
+  }
+  const postPath = (sameBlogURL(canonical && canonical.href) || pageURL).pathname;
+  function getLabel() {
+    const labels = document.querySelectorAll('#Blog1 .post-labels a, #Blog1 a[rel~="tag"]');
+    for (const link of labels) {
+      const url = sameBlogURL(link.getAttribute('href'));
+      const prefix = '/search/label/';
+      if (!url || !url.pathname.startsWith(prefix)) continue;
+      try {
+        const label = decodeURIComponent(url.pathname.slice(prefix.length));
+        if (label.trim()) return label;
+      } catch (_) {}
+    }
+    return '';
+  }
+  async function fill(block) {
+    const related = block.dataset.feedKind === 'related';
+    const list = block.querySelector('[data-feed-list]');
+    if (!list) return;
+    const label = related ? getLabel() : '';
+    if (related && !label) return;
+    const endpoint = new URL('/feeds/posts/default' + (label ? '/-/' + encodeURIComponent(label) : ''), pageURL.origin);
+    endpoint.searchParams.set('alt', 'json');
+    endpoint.searchParams.set('max-results', related ? '7' : '5');
+    try {
+      const response = await fetch(endpoint.href, { credentials: 'same-origin' });
+      if (!response.ok) return;
+      const body = await response.json();
+      const entries = body && body.feed && Array.isArray(body.feed.entry) ? body.feed.entry : [];
+      const seen = new Set([postPath]);
+      for (const item of entries) {
+        if (!item || !Array.isArray(item.link)) continue;
+        const alt = item.link.find(link => link && link.rel === 'alternate');
+        const url = sameBlogURL(alt && alt.href);
+        const title = item.title && typeof item.title.$t === 'string' ? item.title.$t.trim() : '';
+        if (!url || !title || seen.has(url.pathname)) continue;
+        seen.add(url.pathname);
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = url.href;
+        a.textContent = title;
+        li.append(a);
+        list.append(li);
+        if (list.children.length === 5) break;
+      }
+      block.hidden = !list.children.length;
+    } catch (_) {
+      // Leave the optional heading hidden when Blogger feeds are disabled or fail.
+    }
+  }
+  document.querySelectorAll('[data-feed-kind]').forEach(block => { void fill(block); });
+})();
+//]]>
+</script>
+</body>
+</html>

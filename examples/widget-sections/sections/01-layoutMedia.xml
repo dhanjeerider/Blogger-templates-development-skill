@@ -1,0 +1,5 @@
+<b:if cond='data:view.isLayoutMode'>
+<b:section id='layoutMedia' showaddelement='no' maxwidgets='1'>
+  <b:widget id='Image1' locked='false' title='Upload image' type='Image' visible='true'/>
+</b:section>
+</b:if>

@@ -50,6 +50,10 @@ For each widget identify its data scope, Layout Editor controls, fallback behavi
 
 [Widget catalog](references/02-widget-catalog.md) · [Implementation blueprints](references/09-widget-blueprints.md) · [Dynamic recipes](references/04-recipes.md)
 
+## Copyable widget examples
+
+Browse [20 Layout sections and 27 gadgets](examples/widget-sections/README.md), with a [complete starter XML](examples/widget-sections/Blogger-20-Widget-Sections.xml) and separate snippets for building your own layout.
+
 ## Documentation index
 
 | Reference | Coverage |

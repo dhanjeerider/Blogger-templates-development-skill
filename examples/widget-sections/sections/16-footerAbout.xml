@@ -1,0 +1,7 @@
+<b:section id='footerAbout' showaddelement='yes' maxwidgets='2'>
+  <b:widget id='HTML12' title='About' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+</b:section>

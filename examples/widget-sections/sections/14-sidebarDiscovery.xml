@@ -1,0 +1,14 @@
+<b:section id='sidebarDiscovery' showaddelement='yes' maxwidgets='7'>
+  <b:widget id='PopularPosts1' locked='false' title='Popular posts' type='PopularPosts' visible='true'/>
+  <b:widget id='Label1' locked='false' title='Categories' type='Label' visible='true'/>
+  <b:widget id='Label2' locked='false' title='Topics' type='Label' visible='true'/>
+  <b:widget id='BlogArchive1' locked='false' title='Archive' type='BlogArchive' visible='true'/>
+  <b:widget id='HTML10' title='Recent posts' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <div data-feed-kind='recent' hidden='hidden'>
+    <h2>Recent posts</h2>
+    <ul data-feed-list='recent'></ul>
+  </div>
+    </b:includable>
+  </b:widget>
+</b:section>

@@ -1,0 +1,3 @@
+<b:section id='primaryContent' showaddelement='no' maxwidgets='1'>
+  <b:widget id='Blog1' locked='true' title='Blog posts' type='Blog' visible='true'/>
+</b:section>

@@ -1,0 +1,14 @@
+<b:if cond='data:view.isPost or data:view.isLayoutMode'>
+<b:section id='articleAdBottom' showaddelement='yes' maxwidgets='2'>
+  <b:widget id='HTML7' title='Article slot C' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+  <b:widget id='HTML8' title='Article slot D' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <b:if cond='data:content'><div class='slot-content'><data:content/></div></b:if>
+    </b:includable>
+  </b:widget>
+</b:section>
+</b:if>

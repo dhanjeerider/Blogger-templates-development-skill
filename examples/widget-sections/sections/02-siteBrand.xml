@@ -1,0 +1,3 @@
+<b:section id='siteBrand' showaddelement='no' maxwidgets='1'>
+  <b:widget id='Header1' locked='true' title='Site header' type='Header' visible='true'/>
+</b:section>

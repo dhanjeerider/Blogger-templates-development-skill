@@ -1,0 +1,12 @@
+<b:if cond='data:view.isPost or data:view.isLayoutMode'>
+<b:section id='articleRelated' showaddelement='yes' maxwidgets='1'>
+  <b:widget id='HTML6' title='Related posts' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <div data-feed-kind='related' hidden='hidden'>
+    <h2>Related posts</h2>
+    <ul data-feed-list='related'></ul>
+  </div>
+    </b:includable>
+  </b:widget>
+</b:section>
+</b:if>

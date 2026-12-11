@@ -1,0 +1,3 @@
+<b:section id='primaryNavigation' showaddelement='yes' maxwidgets='1'>
+  <b:widget id='LinkList2' locked='false' title='Main menu' type='LinkList' visible='true'/>
+</b:section>

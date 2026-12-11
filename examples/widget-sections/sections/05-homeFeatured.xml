@@ -1,0 +1,5 @@
+<b:if cond='data:view.isHomepage or data:view.isLayoutMode'>
+<b:section id='homeFeatured' showaddelement='yes' maxwidgets='1'>
+  <b:widget id='FeaturedPost1' locked='false' title='Featured post' type='FeaturedPost' visible='true'/>
+</b:section>
+</b:if>

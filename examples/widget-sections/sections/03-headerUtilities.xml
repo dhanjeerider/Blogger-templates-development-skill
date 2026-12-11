@@ -1,0 +1,13 @@
+<b:section id='headerUtilities' showaddelement='yes' maxwidgets='2'>
+  <b:widget id='HTML1' title='Search' type='HTML' version='2' visible='true'>
+    <b:includable id='main'>
+      <form action='/search' method='get' role='search'>
+    <label for='widgetSearchQuery'>Search</label>
+    <input id='widgetSearchQuery' name='q' type='search'/>
+    <button type='submit'>Search</button>
+  </form>
+  <button type='button' aria-pressed='false' data-theme-toggle='true' hidden='hidden'>Dark mode</button>
+    </b:includable>
+  </b:widget>
+  <b:widget id='LinkList1' locked='false' title='Utility links' type='LinkList' visible='true'/>
+</b:section>

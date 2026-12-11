@@ -1,0 +1,3 @@
+<b:section id='footerLinks' showaddelement='yes' maxwidgets='2'>
+  <b:widget id='LinkList3' locked='false' title='Useful links' type='LinkList' visible='true'/>
+</b:section>
