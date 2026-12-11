@@ -1,0 +1,22 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<example xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+  <b:widget id='Blog9' type='Blog' title='Illustrative only'>
+    <b:includable id='main'>
+      <div class='news-grid'>
+        <b:loop values='data:posts' var='p'>
+          <b:include name='newsCard' data='p'/>
+        </b:loop>
+      </div>
+    </b:includable>
+    <b:includable id='newsCard' var='post'>
+      <article class='news-card'>
+        <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+        <b:if cond='data:post.labels'>
+          <b:loop values='data:post.labels' var='topic'>
+            <a expr:href='data:topic.url'><data:topic.name/></a>
+          </b:loop>
+        </b:if>
+      </article>
+    </b:includable>
+  </b:widget>
+</example>

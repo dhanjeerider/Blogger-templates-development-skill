@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE html>
+<html xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr' b:version='2' expr:dir='data:blog.languageDirection'>
+<head>
+<meta charset='UTF-8'/>
+<meta name='viewport' content='width=device-width,initial-scale=1'/>
+<title><data:blog.pageTitle/></title>
+<b:skin><![CDATA[
+:root{--ink:#121826;--paper:#fff;--accent:#d42b37;--border:#e4e7ec}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent)}
+.wrap{width:min(100% - 32px,1200px);margin:auto}
+.brand{font-weight:850;letter-spacing:-.035em;font-size:1.65rem}
+.site-header{border-bottom:1px solid var(--border);padding:16px 0}
+.top-nav{border-bottom:1px solid var(--border);padding:10px 0}
+.page-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;padding:30px 0}
+.pane{min-width:0}
+.site-footer{border-top:1px solid var(--border);padding:28px 0}
+@media(max-width:800px){.page-layout{grid-template-columns:1fr}.sidebar{display:none}}
+]]></b:skin>
+</head>
+<body>
+<header class='site-header'><div class='wrap'><b:section id='siteheader' maxwidgets='1' showaddelement='yes'><b:widget id='Header1' title='Brand' type='Header'/></b:section></div></header>
+<nav class='top-nav' aria-label='Main navigation'><div class='wrap'><b:section id='navigation' maxwidgets='2' showaddelement='yes'><b:widget id='PageList1' title='Pages' type='PageList'/></b:section></div></nav>
+<div class='wrap'><b:section id='announcement' showaddelement='yes' maxwidgets='1'><b:widget id='HTML1' title='Breaking News' type='HTML'/></b:section></div>
+<div class='wrap page-layout'>
+<main class='pane' id='content'><b:section id='main' showaddelement='no'><b:widget id='Blog1' locked='true' title='Posts' type='Blog'/></b:section></main>
+<aside class='sidebar pane' aria-label='Sidebar'><b:section id='sidebar' showaddelement='yes'><b:widget id='PopularPosts1' title='Trending' type='PopularPosts'/><b:widget id='Label1' title='Categories' type='Label'/></b:section></aside>
+</div>
+<footer class='site-footer'><div class='wrap'><b:section id='footer' showaddelement='yes'><b:widget id='LinkList1' title='Footer Links' type='LinkList'/></b:section></div></footer>
+</body>
+</html>
