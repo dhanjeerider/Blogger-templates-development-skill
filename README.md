@@ -2,7 +2,9 @@
 
 # Blogger Theme Developer Skill
 
-**A technical toolkit for building dynamic, native Google Blogger XML themes.**
+**Build and validate Google Blogger (Blogspot) XML templates with native widgets and editable layouts.**
+
+![Blogger Theme Developer Skill cover showing an XML code panel and a native widget layout](assets/blogger-theme-developer-skill.webp)
 
 ![Blogger](https://img.shields.io/badge/Blogger-XML-F57D00?logo=blogger&logoColor=white) ![Python](https://img.shields.io/badge/Validator-Python-3776AB?logo=python&logoColor=white) ![Design](https://img.shields.io/badge/Design-User%20Driven-111827)
 
