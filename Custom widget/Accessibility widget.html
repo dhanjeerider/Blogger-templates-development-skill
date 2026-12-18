@@ -1,0 +1,1820 @@
+<script>
+(function () {
+  "use strict";
+
+  if (window.DKAccessibilityWidget) return;
+  window.DKAccessibilityWidget = true;
+
+  const STORAGE_KEY = "dk_a11y_v6";
+
+  const DEFAULTS = {
+    fontScale: 1,
+    invert: false,
+    readable: false,
+    hideImages: false,
+    fullscreen: false,
+    stopAnimation: false,
+    underlineLinks: false,
+    underlineHeadings: false
+  };
+
+  let state = {
+    ...DEFAULTS,
+    ...loadState()
+  };
+
+  function loadState() {
+    try {
+      return JSON.parse(
+        localStorage.getItem(STORAGE_KEY) || "{}"
+      );
+    } catch {
+      return {};
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(state)
+      );
+    } catch {}
+  }
+
+  const style = document.createElement("style");
+
+  style.textContent = `
+    #dk-a11y-widget,
+    #dk-a11y-tts {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #dk-a11y-widget *,
+    #dk-a11y-tts * {
+      box-sizing: border-box;
+    }
+
+    #dk-a11y-widget {
+      position: fixed;
+      right: 14px;
+      bottom: 34px;
+      z-index: 2147483647;
+    }
+
+    #dk-a11y-widget button,
+    #dk-a11y-tts button,
+    #dk-a11y-tts select {
+      font-family: inherit;
+    }
+
+    .dk-a11y-launcher {
+      width: 49px;
+      height: 49px;
+      border: 0;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: linear-gradient(135deg,#111827,#2563eb);
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(15,23,42,.24);
+      transition: .18s ease;
+    }
+
+    .dk-a11y-launcher:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(15,23,42,.3);
+    }
+
+    .dk-a11y-launcher i {
+      font-size: 21px;
+    }
+
+    .dk-a11y-panel {
+      position: absolute;
+      right: 0;
+      bottom: 59px;
+      width: 292px;
+      max-width: calc(100vw - 18px);
+      padding: 10px;
+      border-radius: 17px;
+      background: rgba(255,255,255,.98);
+      border: 1px solid rgba(15,23,42,.08);
+      box-shadow: 0 18px 60px rgba(15,23,42,.22);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(8px) scale(.97);
+      transform-origin: bottom right;
+      transition: opacity .18s ease,visibility .18s ease,transform .18s ease;
+    }
+
+    .dk-a11y-panel.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .dk-a11y-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px 9px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .dk-a11y-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dk-a11y-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .dk-a11y-logo i {
+      font-size: 15px;
+    }
+
+    .dk-a11y-title strong {
+      display: block;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dk-a11y-title span {
+      display: block;
+      margin-top: 2px;
+      color: #64748b;
+      font-size: 8px;
+    }
+
+    .dk-a11y-close {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      background: #f1f5f9;
+      cursor: pointer;
+    }
+
+    .dk-a11y-section {
+      margin-bottom: 9px;
+    }
+
+    .dk-a11y-section-title {
+      margin-bottom: 5px;
+      padding: 0 2px;
+      color: #64748b;
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    .dk-a11y-grid {
+      display: grid;
+      grid-template-columns: repeat(4,minmax(0,1fr));
+      gap: 5px;
+    }
+
+    .dk-a11y-btn {
+      min-width: 0;
+      min-height: 57px;
+      padding: 6px 3px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      color: #334155;
+      background: #fff;
+      cursor: pointer;
+      transition: .14s ease;
+    }
+
+    .dk-a11y-btn:hover {
+      color: #2563eb;
+      border-color: #bfdbfe;
+      background: #f8fbff;
+      transform: translateY(-1px);
+    }
+
+    .dk-a11y-btn.active {
+      color: #1d4ed8;
+      background: #eff6ff;
+      border-color: #60a5fa;
+    }
+
+    .dk-a11y-btn i {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .dk-a11y-label {
+      font-size: 8px;
+      line-height: 1.05;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .dk-a11y-footer {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .dk-a11y-reset {
+      width: 100%;
+      height: 31px;
+      border: 0;
+      border-radius: 9px;
+      color: #475569;
+      background: #e2e8f0;
+      cursor: pointer;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    html.dk-reading-mode {
+      background: #f6edc9 !important;
+    }
+
+    html.dk-reading-mode body {
+      background: #f6edc9 !important;
+      color: #302b20 !important;
+    }
+
+    html.dk-reading-mode body p,
+    html.dk-reading-mode body li,
+    html.dk-reading-mode body td,
+    html.dk-reading-mode body dd {
+      color: #302b20 !important;
+    }
+
+    html.dk-reading-mode body > *:not(#dk-a11y-widget):not(#dk-a11y-tts) {
+      background-color: transparent !important;
+    }
+
+    html.dk-invert,
+    html.dk-invert body {
+      background: #111827 !important;
+    }
+
+    html.dk-invert body {
+      color: #f8fafc !important;
+    }
+
+    html.dk-invert body h1,
+    html.dk-invert body h2,
+    html.dk-invert body h3,
+    html.dk-invert body h4,
+    html.dk-invert body h5,
+    html.dk-invert body h6,
+    html.dk-invert body p,
+    html.dk-invert body li,
+    html.dk-invert body span,
+    html.dk-invert body label,
+    html.dk-invert body small,
+    html.dk-invert body strong,
+    html.dk-invert body td,
+    html.dk-invert body th {
+      color: #f8fafc !important;
+    }
+
+    html.dk-invert body a {
+      color: #93c5fd !important;
+    }
+
+    html.dk-invert body input,
+    html.dk-invert body textarea,
+    html.dk-invert body select {
+      color: #f8fafc !important;
+      background: #1f2937 !important;
+      border-color: #475569 !important;
+    }
+
+    html.dk-invert body img,
+    html.dk-invert body picture,
+    html.dk-invert body picture img,
+    html.dk-invert body video,
+    html.dk-invert body canvas,
+    html.dk-invert body svg image {
+      filter: none !important;
+      opacity: 1 !important;
+      mix-blend-mode: normal !important;
+    }
+
+    html.dk-hide-images body img,
+    html.dk-hide-images body picture,
+    html.dk-hide-images body video,
+    html.dk-hide-images body canvas {
+      visibility: hidden !important;
+    }
+
+    html.dk-stop-animation body *,
+    html.dk-stop-animation body *::before,
+    html.dk-stop-animation body *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    html.dk-links body a {
+      text-decoration: underline !important;
+      text-decoration-thickness: 2px !important;
+      text-underline-offset: 2px !important;
+    }
+
+    html.dk-headings body h1,
+    html.dk-headings body h2,
+    html.dk-headings body h3,
+    html.dk-headings body h4,
+    html.dk-headings body h5,
+    html.dk-headings body h6 {
+      text-decoration: underline !important;
+      text-decoration-thickness: 2px !important;
+      text-underline-offset: 3px !important;
+    }
+
+    .dk-tts-player {
+      position: fixed;
+      left: 50%;
+      bottom: 8px;
+      width: min(650px,calc(100% - 12px));
+      padding: 9px 10px;
+      transform: translate(-50%,20px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      border: 1px solid rgba(15,23,42,.12);
+      border-radius: 14px;
+      background: rgba(255,255,255,.98);
+      box-shadow: 0 10px 35px rgba(15,23,42,.18);
+      z-index: 2147483646;
+      transition: .2s ease;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .dk-tts-player.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate(-50%,0);
+    }
+
+    .dk-tts-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      color: #64748b;
+      font-size: 9px;
+    }
+
+    .dk-tts-percent {
+      color: #111827;
+      font-weight: 700;
+    }
+
+    .dk-tts-track {
+      width: 100%;
+      height: 5px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #e5e7eb;
+    }
+
+    .dk-tts-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: #2563eb;
+      transition: width .12s linear;
+    }
+
+    .dk-tts-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .dk-tts-btn {
+      width: 32px;
+      height: 30px;
+      padding: 0;
+      border: 0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: #111827;
+      cursor: pointer;
+    }
+
+    .dk-tts-speed,
+    .dk-tts-voice {
+      height: 30px;
+      border: 1px solid #dbe3ed;
+      border-radius: 8px;
+      color: #334155;
+      background: #f8fafc;
+      font-size: 10px;
+      outline: none;
+    }
+
+    .dk-tts-speed {
+      width: 62px;
+      padding: 0 4px;
+    }
+
+    .dk-tts-voice {
+      flex: 1;
+      min-width: 0;
+      padding: 0 6px;
+    }
+
+    .dk-tts-status {
+      margin-top: 5px;
+      color: #64748b;
+      font-size: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media(max-width:480px) {
+      #dk-a11y-widget {
+        right: 9px;
+        bottom: 9px;
+      }
+
+      .dk-a11y-panel {
+        width: 286px;
+      }
+
+      .dk-tts-player {
+        width: calc(100% - 10px);
+        bottom: 5px;
+      }
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  const widget = document.createElement("div");
+
+  widget.id = "dk-a11y-widget";
+
+  widget.innerHTML = `
+    <button
+      type="button"
+      class="dk-a11y-launcher"
+      id="dk-a11y-open"
+      title="Accessibility"
+      aria-label="Accessibility options">
+      <i class="fa-solid fa-universal-access"></i>
+    </button>
+
+    <div
+      class="dk-a11y-panel"
+      id="dk-a11y-panel"
+      role="dialog"
+      aria-label="Accessibility options">
+
+      <div class="dk-a11y-header">
+        <div class="dk-a11y-title">
+          <div class="dk-a11y-logo">
+            <i class="fa-solid fa-universal-access"></i>
+          </div>
+          <div>
+            <strong>Accessibility</strong>
+            <span>Quick reading tools</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="dk-a11y-close"
+          id="dk-a11y-close"
+          aria-label="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="dk-a11y-section">
+        <div class="dk-a11y-section-title">Contrast</div>
+
+        <div class="dk-a11y-grid">
+
+          <button
+            class="dk-a11y-btn"
+            data-action="invert"
+            title="Dark contrast">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+            <span class="dk-a11y-label">Invert</span>
+          </button>
+
+          <button
+            class="dk-a11y-btn"
+            data-action="readable"
+            title="Eye shield reading mode">
+            <i class="fa-solid fa-eye"></i>
+            <span class="dk-a11y-label">Eye Shield</span>
+          </button>
+
+          <button
+            class="dk-a11y-btn"
+            data-action="font-up"
+            title="Increase text">
+            <i class="fa-solid fa-font"></i>
+            <span class="dk-a11y-label">Text +</span>
+          </button>
+
+          <button
+            class="dk-a11y-btn"
+            data-action="font-down"
+            title="Decrease text">
+            <i class="fa-solid fa-text-height"></i>
+            <span class="dk-a11y-label">Text −</span>
+          </button>
+
+        </div>
+      </div>
+
+      <div class="dk-a11y-section">
+        <div class="dk-a11y-section-title">Content</div>
+
+        <div class="dk-a11y-grid">
+
+          <button
+            class="dk-a11y-btn"
+            data-action="hide-images"
+            title="Hide images">
+            <i class="fa-regular fa-image"></i>
+            <span class="dk-a11y-label">Images</span>
+          </button>
+
+          <button
+            class="dk-a11y-btn"
+            data-action="stop-animation"
+            title="Stop animations">
+            <i class="fa-solid fa-pause"></i>
+            <span class="dk-a11y-label">Animation</span>
+          </button>
+
+          <button
+            class="dk-a11y-btn"
+            data-action="links"
+            title="Underline links">
+            <i class="fa-solid fa-link"></i>
+            <span class="dk-a11y-label">Links</span>
+          </button>
+
+          <button
+            class="dk-a11y-btn"
+            data-action="headings"
+            title="Underline headings">
+            <i class="fa-solid fa-heading"></i>
+            <span class="dk-a11y-label">Headings</span>
+          </button>
+
+        </div>
+      </div>
+
+      <div class="dk-a11y-section">
+        <div class="dk-a11y-section-title">Quick Tools</div>
+
+        <div class="dk-a11y-grid">
+
+          <button
+            class="dk-a11y-btn"
+            data-action="fullscreen"
+            title="Fullscreen">
+            <i class="fa-solid fa-expand"></i>
+            <span class="dk-a11y-label">Fullscreen</span>
+          </button>
+
+          <button
+            class="dk-a11y-btn"
+            data-action="tts"
+            title="Read content aloud">
+            <i class="fa-solid fa-volume-high"></i>
+            <span class="dk-a11y-label">Read Aloud</span>
+          </button>
+
+          <button
+            class="dk-a11y-btn"
+            data-action="install"
+            title="Add to Home Screen">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span class="dk-a11y-label">Add Home</span>
+          </button>
+
+          <button
+            class="dk-a11y-btn"
+            data-action="reset"
+            title="Reset">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span class="dk-a11y-label">Reset</span>
+          </button>
+
+        </div>
+      </div>
+
+      <div class="dk-a11y-footer">
+        <button
+          type="button"
+          class="dk-a11y-reset"
+          id="dk-a11y-reset">
+          <i class="fa-solid fa-rotate-left"></i>
+          &nbsp; Reset all settings
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(widget);
+
+  const ttsPlayer = document.createElement("div");
+
+  ttsPlayer.id = "dk-a11y-tts";
+
+  ttsPlayer.className = "dk-tts-player";
+
+  ttsPlayer.innerHTML = `
+    <div class="dk-tts-top">
+      <span class="dk-tts-percent" id="dk-tts-percent">0%</span>
+      <span id="dk-tts-words">0 / 0 words</span>
+    </div>
+
+    <div class="dk-tts-track">
+      <div
+        class="dk-tts-fill"
+        id="dk-tts-fill">
+      </div>
+    </div>
+
+    <div class="dk-tts-controls">
+
+      <button
+        type="button"
+        class="dk-tts-btn"
+        id="dk-tts-play"
+        title="Play / Pause">
+        <i class="fa-solid fa-play"></i>
+      </button>
+
+      <select
+        class="dk-tts-speed"
+        id="dk-tts-speed"
+        title="Speech speed">
+
+        <option value=".75">0.75×</option>
+        <option value=".9">0.90×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.1">1.10×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.50×</option>
+
+      </select>
+
+      <select
+        class="dk-tts-voice"
+        id="dk-tts-voice"
+        title="Voice">
+        <option>Loading voices...</option>
+      </select>
+
+      <button
+        type="button"
+        class="dk-tts-btn"
+        id="dk-tts-reset"
+        title="Reset">
+        <i class="fa-solid fa-rotate-left"></i>
+      </button>
+
+      <button
+        type="button"
+        class="dk-tts-btn"
+        id="dk-tts-close"
+        title="Close player">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+    </div>
+
+    <div
+      class="dk-tts-status"
+      id="dk-tts-status">
+      Ready
+    </div>
+  `;
+
+  document.body.appendChild(ttsPlayer);
+
+  const panel =
+    document.getElementById("dk-a11y-panel");
+
+  const openButton =
+    document.getElementById("dk-a11y-open");
+
+  const closeButton =
+    document.getElementById("dk-a11y-close");
+
+  const resetButton =
+    document.getElementById("dk-a11y-reset");
+
+  const ttsPlay =
+    document.getElementById("dk-tts-play");
+
+  const ttsReset =
+    document.getElementById("dk-tts-reset");
+
+  const ttsClose =
+    document.getElementById("dk-tts-close");
+
+  const ttsSpeed =
+    document.getElementById("dk-tts-speed");
+
+  const ttsVoice =
+    document.getElementById("dk-tts-voice");
+
+  const ttsFill =
+    document.getElementById("dk-tts-fill");
+
+  const ttsPercent =
+    document.getElementById("dk-tts-percent");
+
+  const ttsWords =
+    document.getElementById("dk-tts-words");
+
+  const ttsStatus =
+    document.getElementById("dk-tts-status");
+
+  let fontOriginals = new WeakMap();
+
+  function applyFontScale() {
+    const elements = document.querySelectorAll(
+      "body p,body li,body h1,body h2,body h3,body h4,body h5,body h6,body a,body span,body div,body td,body th,body label,body small,body strong,body blockquote"
+    );
+
+    elements.forEach(el => {
+      if (
+        el.closest("#dk-a11y-widget") ||
+        el.closest("#dk-a11y-tts")
+      ) return;
+
+      if (!fontOriginals.has(el)) {
+        fontOriginals.set(
+          el,
+          el.style.fontSize || ""
+        );
+      }
+
+      if (state.fontScale === 1) {
+        el.style.fontSize =
+          fontOriginals.get(el);
+        return;
+      }
+
+      const computed =
+        parseFloat(
+          window.getComputedStyle(el).fontSize
+        );
+
+      if (
+        Number.isFinite(computed) &&
+        computed > 0
+      ) {
+        el.style.fontSize =
+          `${computed * state.fontScale}px`;
+      }
+    });
+  }
+
+  function applyState() {
+    document.documentElement.classList.toggle(
+      "dk-invert",
+      state.invert
+    );
+
+    document.documentElement.classList.toggle(
+      "dk-reading-mode",
+      state.readable
+    );
+
+    document.documentElement.classList.toggle(
+      "dk-hide-images",
+      state.hideImages
+    );
+
+    document.documentElement.classList.toggle(
+      "dk-stop-animation",
+      state.stopAnimation
+    );
+
+    document.documentElement.classList.toggle(
+      "dk-links",
+      state.underlineLinks
+    );
+
+    document.documentElement.classList.toggle(
+      "dk-headings",
+      state.underlineHeadings
+    );
+
+    applyFontScale();
+    updateButtons();
+    saveState();
+  }
+
+  function updateButtons() {
+    widget
+      .querySelectorAll(".dk-a11y-btn")
+      .forEach(button => {
+        const action =
+          button.dataset.action;
+
+        let active = false;
+
+        if (action === "invert")
+          active = state.invert;
+
+        if (action === "readable")
+          active = state.readable;
+
+        if (action === "hide-images")
+          active = state.hideImages;
+
+        if (action === "stop-animation")
+          active = state.stopAnimation;
+
+        if (action === "links")
+          active = state.underlineLinks;
+
+        if (action === "headings")
+          active = state.underlineHeadings;
+
+        if (action === "fullscreen")
+          active =
+            !!document.fullscreenElement;
+
+        button.classList.toggle(
+          "active",
+          active
+        );
+      });
+  }
+
+  function resetAll() {
+    state = {
+      ...DEFAULTS
+    };
+
+    document.documentElement.classList.remove(
+      "dk-invert",
+      "dk-reading-mode",
+      "dk-hide-images",
+      "dk-stop-animation",
+      "dk-links",
+      "dk-headings"
+    );
+
+    fontOriginals =
+      new WeakMap();
+
+    if (
+      document.fullscreenElement
+    ) {
+      document.exitFullscreen()
+        .catch(() => {});
+    }
+
+    applyState();
+  }
+
+  async function toggleFullscreen() {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement
+          .requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {}
+  }
+
+  function getEntryText() {
+    const entry =
+      document.querySelector(
+        "#post-body"
+      );
+
+    const source =
+      entry || document.body;
+
+    const clone =
+      source.cloneNode(true);
+
+    clone
+      .querySelectorAll(
+        "#dk-a11y-widget,#dk-a11y-tts,script,style,noscript,img,svg,video,audio,iframe,canvas,button,a,input,select,textarea"
+      )
+      .forEach(el => el.remove());
+
+    let text =
+      clone.innerText ||
+      clone.textContent ||
+      "";
+
+    text = text
+      .replace(
+        /[\u{1F000}-\u{1FAFF}]|[\u{2600}-\u{27BF}]|[\u{2300}-\u{23FF}]/gu,
+        ""
+      )
+      .replace(/\s+/g, " ")
+      .trim();
+
+    return text;
+  }
+
+  function countWords(text) {
+    const matches =
+      text.match(
+        /[\p{L}\p{N}]+/gu
+      );
+
+    return matches
+      ? matches.length
+      : 0;
+  }
+
+  function makeChunks(text) {
+    const sentences =
+      text.match(
+        /[^.!?।！？]+[.!?।！？]+|\S.+$/g
+      ) || [];
+
+    const result = [];
+    let buffer = "";
+
+    sentences.forEach(sentence => {
+      sentence =
+        sentence
+          .replace(/\s+/g, " ")
+          .trim();
+
+      if (
+        (
+          buffer
+            ? buffer + " "
+            : ""
+        ) +
+        sentence
+        .length <= 190
+      ) {
+        buffer +=
+          (buffer ? " " : "") +
+          sentence;
+      } else {
+        if (buffer)
+          result.push(buffer);
+
+        buffer = sentence;
+      }
+    });
+
+    if (buffer)
+      result.push(buffer);
+
+    return result;
+  }
+
+  let voices = [];
+  let chunks = [];
+  let currentChunk = 0;
+  let spokenWords = 0;
+  let totalWords = 0;
+  let playing = false;
+  let paused = false;
+  let currentUtterance = null;
+  let progressTimer = null;
+  let currentStart = 0;
+
+  function loadVoices() {
+    if (
+      !("speechSynthesis" in window)
+    ) return;
+
+    voices =
+      window.speechSynthesis
+        .getVoices();
+
+    voices.sort((a,b) => {
+      const score = voice => {
+        const lang =
+          (voice.lang || "")
+            .toLowerCase();
+
+        const name =
+          (voice.name || "")
+            .toLowerCase();
+
+        let value = 0;
+
+        if (lang === "hi-in")
+          value += 100;
+
+        if (lang.startsWith("hi"))
+          value += 80;
+
+        if (lang === "en-in")
+          value += 65;
+
+        if (lang.endsWith("-in"))
+          value += 40;
+
+        if (name.includes("hindi"))
+          value += 30;
+
+        if (name.includes("india"))
+          value += 20;
+
+        return value;
+      };
+
+      return score(b) - score(a);
+    });
+
+    ttsVoice.innerHTML = "";
+
+    if (!voices.length) {
+      ttsVoice.innerHTML =
+        "<option>No voices found</option>";
+      return;
+    }
+
+    voices.forEach((voice,index) => {
+      const option =
+        document.createElement("option");
+
+      option.value =
+        index;
+
+      option.textContent =
+        `${voice.name} (${voice.lang})`;
+
+      ttsVoice.appendChild(option);
+    });
+
+    ttsVoice.value = "0";
+
+    const selected =
+      voices[0];
+
+    if (selected) {
+      ttsStatus.textContent =
+        `Ready • ${selected.lang}`;
+    }
+  }
+
+  if (
+    "speechSynthesis" in window
+  ) {
+    loadVoices();
+
+    speechSynthesis.onvoiceschanged =
+      loadVoices;
+  }
+
+  function updateProgress(extra = 0) {
+    const currentWords =
+      chunks[currentChunk]
+        ? countWords(
+            chunks[currentChunk]
+          )
+        : 0;
+
+    const spoken =
+      Math.min(
+        totalWords,
+        spokenWords + extra
+      );
+
+    let percent =
+      totalWords
+        ? Math.round(
+            spoken /
+            totalWords *
+            100
+          )
+        : 0;
+
+    if (
+      currentChunk >=
+      chunks.length
+    ) {
+      percent = 100;
+    }
+
+    ttsFill.style.width =
+      `${percent}%`;
+
+    ttsPercent.textContent =
+      `${percent}%`;
+
+    ttsWords.textContent =
+      `${spoken} / ${totalWords} words`;
+  }
+
+  function stopTimer() {
+    if (progressTimer) {
+      clearInterval(
+        progressTimer
+      );
+
+      progressTimer =
+        null;
+    }
+  }
+
+  function startTimer() {
+    stopTimer();
+
+    progressTimer =
+      setInterval(() => {
+        if (
+          !playing ||
+          paused ||
+          !chunks[currentChunk]
+        ) return;
+
+        const elapsed =
+          Date.now() -
+          currentStart;
+
+        const words =
+          countWords(
+            chunks[currentChunk]
+          );
+
+        const rate =
+          Number(
+            ttsSpeed.value
+          ) || 1;
+
+        const estimated =
+          Math.max(
+            600,
+            words /
+            2.2 *
+            1000 /
+            rate
+          );
+
+        const ratio =
+          Math.min(
+            .95,
+            elapsed /
+            estimated
+          );
+
+        updateProgress(
+          Math.floor(
+            words * ratio
+          )
+        );
+      },100);
+  }
+
+  function speakCurrent() {
+    if (
+      !chunks.length ||
+      !("speechSynthesis" in window)
+    ) return;
+
+    window.speechSynthesis.cancel();
+
+    const text =
+      chunks[currentChunk];
+
+    currentUtterance =
+      new SpeechSynthesisUtterance(
+        text
+      );
+
+    const selected =
+      voices[
+        Number(ttsVoice.value)
+      ];
+
+    if (selected) {
+      currentUtterance.voice =
+        selected;
+
+      currentUtterance.lang =
+        selected.lang;
+    } else {
+      currentUtterance.lang =
+        "hi-IN";
+    }
+
+    currentUtterance.rate =
+      Number(
+        ttsSpeed.value
+      );
+
+    currentUtterance.pitch =
+      1;
+
+    currentUtterance.volume =
+      1;
+
+    currentStart =
+      Date.now();
+
+    currentUtterance.onstart =
+      function () {
+        playing = true;
+        paused = false;
+
+        ttsPlay.innerHTML =
+          '<i class="fa-solid fa-pause"></i>';
+
+        ttsStatus.textContent =
+          selected
+            ? `Playing  ${selected.name}`
+            : "Playing  Hindi voice";
+
+        startTimer();
+      };
+
+    currentUtterance.onboundary =
+      function (event) {
+        const length =
+          text.length;
+
+        if (!length) return;
+
+        const part =
+          event.charIndex /
+          length;
+
+        const currentWords =
+          countWords(
+            text.slice(
+              0,
+              event.charIndex
+            )
+          );
+
+        updateProgress(
+          Math.floor(
+            currentWords
+          )
+        );
+      };
+
+    currentUtterance.onend =
+      function () {
+        if (!playing)
+          return;
+
+        spokenWords +=
+          countWords(text);
+
+        currentChunk++;
+
+        updateProgress();
+
+        if (
+          currentChunk >=
+          chunks.length
+        ) {
+          playing = false;
+          paused = false;
+
+          stopTimer();
+
+          ttsPlay.innerHTML =
+            '<i class="fa-solid fa-play"></i>';
+
+          ttsStatus.textContent =
+            "Finished";
+
+          ttsFill.style.width =
+            "100%";
+
+          ttsPercent.textContent =
+            "100%";
+
+          return;
+        }
+
+        setTimeout(
+          speakCurrent,
+          20
+        );
+      };
+
+    currentUtterance.onerror =
+      function () {
+        playing = false;
+        paused = false;
+
+        stopTimer();
+
+        ttsPlay.innerHTML =
+          '<i class="fa-solid fa-play"></i>';
+
+        ttsStatus.textContent =
+          "Speech error";
+      };
+
+    window.speechSynthesis
+      .speak(
+        currentUtterance
+      );
+  }
+
+  function prepareTTS() {
+    if (
+      !("speechSynthesis" in window)
+    ) {
+      alert(
+        "Text-to-speech is not supported in this browser."
+      );
+      return false;
+    }
+
+    const text =
+      getEntryText();
+
+    if (!text) {
+      alert(
+        "No readable content found on this page."
+      );
+      return false;
+    }
+
+    totalWords =
+      countWords(text);
+
+    chunks =
+      makeChunks(text);
+
+    currentChunk = 0;
+    spokenWords = 0;
+    playing = false;
+    paused = false;
+
+    updateProgress();
+
+    ttsPlayer.classList.add(
+      "show"
+    );
+
+    ttsStatus.textContent =
+      `${totalWords} words ready`;
+
+    return true;
+  }
+
+  function toggleTTS() {
+    if (
+      !ttsPlayer.classList.contains(
+        "show"
+      )
+    ) {
+      if (!prepareTTS())
+        return;
+
+      return;
+    }
+
+    if (
+      playing &&
+      !paused
+    ) {
+      window.speechSynthesis.pause();
+
+      paused = true;
+
+      stopTimer();
+
+      ttsPlay.innerHTML =
+        '<i class="fa-solid fa-play"></i>';
+
+      ttsStatus.textContent =
+        "Paused";
+
+      return;
+    }
+
+    if (
+      playing &&
+      paused
+    ) {
+      window.speechSynthesis.resume();
+
+      paused = false;
+
+      startTimer();
+
+      ttsPlay.innerHTML =
+        '<i class="fa-solid fa-pause"></i>';
+
+      ttsStatus.textContent =
+        "Playing";
+
+      return;
+    }
+
+    speakCurrent();
+  }
+
+  function resetTTS() {
+    if (
+      "speechSynthesis" in window
+    ) {
+      speechSynthesis.cancel();
+    }
+
+    stopTimer();
+
+    currentUtterance = null;
+    currentChunk = 0;
+    spokenWords = 0;
+    playing = false;
+    paused = false;
+
+    updateProgress();
+
+    ttsPlay.innerHTML =
+      '<i class="fa-solid fa-play"></i>';
+
+    ttsStatus.textContent =
+      totalWords
+        ? `${totalWords} words ready`
+        : "Ready";
+  }
+
+  function closeTTS() {
+    if (
+      "speechSynthesis" in window
+    ) {
+      speechSynthesis.cancel();
+    }
+
+    stopTimer();
+
+    playing = false;
+    paused = false;
+
+    ttsPlayer.classList.remove(
+      "show"
+    );
+  }
+
+  widget
+    .querySelectorAll(".dk-a11y-btn")
+    .forEach(button => {
+
+      button.addEventListener(
+        "click",
+        async function () {
+
+          const action =
+            this.dataset.action;
+
+          if (action === "invert") {
+            state.invert =
+              !state.invert;
+          }
+
+          if (action === "readable") {
+            state.readable =
+              !state.readable;
+          }
+
+          if (action === "font-up") {
+            state.fontScale =
+              Math.min(
+                1.4,
+                +(state.fontScale + .05)
+                  .toFixed(2)
+              );
+          }
+
+          if (action === "font-down") {
+            state.fontScale =
+              Math.max(
+                .85,
+                +(state.fontScale - .05)
+                  .toFixed(2)
+              );
+          }
+
+          if (action === "hide-images") {
+            state.hideImages =
+              !state.hideImages;
+          }
+
+          if (action === "stop-animation") {
+            state.stopAnimation =
+              !state.stopAnimation;
+          }
+
+          if (action === "links") {
+            state.underlineLinks =
+              !state.underlineLinks;
+          }
+
+          if (action === "headings") {
+            state.underlineHeadings =
+              !state.underlineHeadings;
+          }
+
+          if (action === "fullscreen") {
+            await toggleFullscreen();
+          }
+
+          if (action === "tts") {
+            panel.classList.remove(
+              "open"
+            );
+            toggleTTS();
+          }
+
+          if (action === "install") {
+            await installApp();
+          }
+
+          if (action === "reset") {
+            resetAll();
+          }
+
+          applyState();
+        }
+      );
+    });
+
+  openButton.addEventListener(
+    "click",
+    function (event) {
+      event.stopPropagation();
+
+      panel.classList.toggle(
+        "open"
+      );
+    }
+  );
+
+  closeButton.addEventListener(
+    "click",
+    function () {
+      panel.classList.remove(
+        "open"
+      );
+    }
+  );
+
+  resetButton.addEventListener(
+    "click",
+    resetAll
+  );
+
+  document.addEventListener(
+    "click",
+    function (event) {
+
+      if (
+        !panel.classList.contains(
+          "open"
+        )
+      ) return;
+
+      if (
+        !widget.contains(
+          event.target
+        )
+      ) {
+        panel.classList.remove(
+          "open"
+        );
+      }
+    }
+  );
+
+  document.addEventListener(
+    "fullscreenchange",
+    updateButtons
+  );
+
+  ttsPlay.addEventListener(
+    "click",
+    toggleTTS
+  );
+
+  ttsReset.addEventListener(
+    "click",
+    resetTTS
+  );
+
+  ttsClose.addEventListener(
+    "click",
+    closeTTS
+  );
+
+  ttsVoice.addEventListener(
+    "change",
+    function () {
+      if (playing) {
+        speakCurrent();
+      }
+    }
+  );
+
+  ttsSpeed.addEventListener(
+    "change",
+    function () {
+      if (playing) {
+        speakCurrent();
+      }
+    }
+  );
+
+  document.addEventListener(
+    "keydown",
+    function (event) {
+
+      if (
+        event.key === "Escape"
+      ) {
+        panel.classList.remove(
+          "open"
+        );
+      }
+    }
+  );
+
+  let deferredInstallPrompt =
+    null;
+
+  window.addEventListener(
+    "beforeinstallprompt",
+    function (event) {
+      event.preventDefault();
+
+      deferredInstallPrompt =
+        event;
+    }
+  );
+
+  async function installApp() {
+
+    if (deferredInstallPrompt) {
+      try {
+        await deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+      } catch {}
+
+      deferredInstallPrompt =
+        null;
+
+      return;
+    }
+
+    const ios =
+      /iphone|ipad|ipod/i.test(
+        navigator.userAgent
+      );
+
+    if (ios) {
+      alert(
+        'Safari Share menu खोलकर "Add to Home Screen" चुनें।'
+      );
+
+      return;
+    }
+
+    alert(
+      "इस website को Home Screen app की तरह install करने के लिए PWA manifest और service worker configured होना चाहिए।"
+    );
+  }
+
+  applyState();
+
+})();
+
+
+
+</script>
+
+<script>
+
+(() => {
+  const el = document.getElementById("dk-a11y-tts");
+  if (!el) return;
+
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let currentX = 0;
+  let currentY = 0;
+
+  el.style.touchAction = "none";
+  el.style.userSelect = "none";
+  el.style.cursor = "grab";
+
+  el.addEventListener("pointerdown", (e) => {
+    // Controls ko drag trigger na karne do
+    if (
+      e.target.closest(
+        "button, input, select, textarea, a, audio, video"
+      )
+    ) {
+      return;
+    }
+
+    dragging = true;
+
+    startX = e.clientX;
+    startY = e.clientY;
+
+    el.style.cursor = "grabbing";
+
+    el.setPointerCapture(e.pointerId);
+  });
+
+  el.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    currentX += dx;
+    currentY += dy;
+
+    startX = e.clientX;
+    startY = e.clientY;
+
+    // Element ki current position
+    const rect = el.getBoundingClientRect();
+
+    let x = rect.left + dx;
+    let y = rect.top + dy;
+
+    // Screen boundaries
+    const maxX = window.innerWidth - rect.width;
+    const maxY = window.innerHeight - rect.height;
+
+    x = Math.max(0, Math.min(x, maxX));
+    y = Math.max(0, Math.min(y, maxY));
+
+    // Existing left/right/bottom positioning ko neutralize karo
+    el.style.left = `${x}px`;
+    el.style.top = `${y}px`;
+    el.style.right = "auto";
+    el.style.bottom = "auto";
+    el.style.transform = "none";
+  });
+
+  el.addEventListener("pointerup", (e) => {
+    dragging = false;
+    el.style.cursor = "grab";
+
+    try {
+      el.releasePointerCapture(e.pointerId);
+    } catch {}
+  });
+
+  el.addEventListener("pointercancel", () => {
+    dragging = false;
+    el.style.cursor = "grab";
+  });
+})();</script>
