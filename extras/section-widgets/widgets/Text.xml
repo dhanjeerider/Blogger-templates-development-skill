@@ -1,0 +1,11 @@
+<b:widget id='Text1' locked='false' title='Text widget' type='Text' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'>Content</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+</b:includable>
+  </b:widget>
