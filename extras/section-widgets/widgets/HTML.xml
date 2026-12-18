@@ -1,0 +1,11 @@
+<b:widget id='HTML1' locked='false' title='Html heading' type='HTML' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='content'>Html css js code</b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <div class='widget-content'>
+    <data:content/>
+  </div>
+</b:includable>
+  </b:widget>
