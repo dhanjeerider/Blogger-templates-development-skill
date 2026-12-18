@@ -3161,3 +3161,8 @@ var labelArray = [
 &lt;/script&gt;
 </code></pre>
 </div>
+
+
+## Native Blogger widget export reference
+
+Before customizing native gadgets, consult [original v2 widget XML and section notes](extras/section-widgets/README.md). The collection contains 20 native widget blocks with settings and includables, 13 section scaffolds and per-widget compatibility notes. Prefer these source patterns over browser-rendered HTML; preserve inherited runtime dependencies, reset sample settings and test legacy integrations separately.
