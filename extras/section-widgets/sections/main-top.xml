@@ -1,0 +1,21 @@
+<b:section class='main' id='main-top' showaddelement='yes'>
+  <b:widget id='ContactForm1' locked='false' title='Contact Form' type='ContactForm' visible='true'/>
+  <b:widget id='TextList1' locked='false' title='List mornal' type='TextList' visible='true'/>
+  <b:widget id='Translate1' locked='false' title='Translate' type='Translate' visible='true'/>
+  <b:widget id='Subscribe1' locked='false' title='Subscription link' type='Subscribe' visible='true'/>
+  <b:widget id='BlogList1' locked='false' title='Blog list' type='BlogList' visible='true'/>
+  <b:widget id='Stats1' locked='false' title='Pageviews from the past week' type='Stats' visible='true'/>
+  <b:widget id='PopularPosts1' locked='false' title='Popular posts' type='PopularPosts' visible='true'/>
+  <b:widget id='Text1' locked='false' title='Text widget' type='Text' visible='true'/>
+  <b:widget id='LinkList1' locked='false' title='Link list items' type='LinkList' visible='true'/>
+  <b:widget id='PageList1' locked='false' title='Pages' type='PageList' visible='true'/>
+  <b:widget id='Label1' locked='false' title='Labels' type='Label' visible='true'/>
+  <b:widget id='Image1' locked='false' title='Img title' type='Image' visible='true'/>
+  <b:widget id='Followers1' locked='false' title='Followers' type='Followers' visible='true'/>
+  <b:widget id='BlogArchive1' locked='false' title='Archives' type='BlogArchive' visible='true'/>
+  <b:widget id='Header1' locked='false' title='Test 1 (Header)' type='Header' visible='true'/>
+  <b:widget id='Profile1' locked='false' title='About Me' type='Profile' visible='true'/>
+  <b:widget id='HTML1' locked='false' title='Html heading' type='HTML' visible='true'/>
+  <b:widget id='BlogSearch1' locked='false' title='Search This Blog' type='BlogSearch' visible='true'/>
+  <b:widget id='FeaturedPost1' locked='false' title='Featured post' type='FeaturedPost' visible='true'/>
+</b:section>
