@@ -1,0 +1,53 @@
+<script>
+function showForm(){
+  document.getElementById("paymentPopup").style.display="block";
+
+  // 👉 Buy Button Hide
+  document.querySelector(".fld").style.display = "none";
+
+  prepareButtons();
+}
+
+function closeForm(){
+  document.getElementById("paymentPopup").style.display="none";
+
+  // 👉 Form band par Buy Button Show
+  document.querySelector(".fld").style.display = "block";
+}
+
+function prepareButtons(){
+  let themeTitle = document.querySelector('.entry-title')?.innerText || document.querySelector('h1')?.innerText || "Unknown Theme";
+  let rawPrice = document.querySelector('.price')?.innerText || "0";
+
+  let numPrice = parseFloat(rawPrice.replace(/[^0-9.]/g,"")) || 0;
+  let usdPrice = (numPrice/93).toFixed(2);
+
+  document.getElementById("priceNotice").innerHTML =
+    `You are purchasing <b>${themeTitle}</b><br>
+     Total Price: <b>₹${numPrice} INR</b> (≈ $${usdPrice} USDT)`;
+
+  document.getElementById("upiBtn").innerText = `Pay Rs ${numPrice} with UPI`;
+  document.getElementById("paypalBtn").innerText = `Pay $${usdPrice} with PayPal`;
+
+  document.getElementById("upiBtn").onclick = ()=>{
+    let upiUrl = `upi://pay?pn=Dhanjee%20DEV&pa=EXAMPLE@UPI&cu=INR&am=${numPrice}`;
+    window.open(upiUrl,"_blank");
+  };
+
+  document.getElementById("paypalBtn").onclick = ()=>{
+    let paypalUrl = `https://www.paypal.com/paypalme/XXXXX/${usdPrice}`;
+    window.open(paypalUrl,"_blank");
+  };
+
+  document.getElementById("whatsappBtn").onclick = ()=>{
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let address = document.getElementById("address").value;
+    let question = document.getElementById("question").value;
+
+    let msg = `Hello Admin of dk technozone, I need this theme:\n\nTheme: ${themeTitle}\nPrice: RS ${numPrice} or $${usdPrice} USDT\n\nName: ${name}\nEmail: ${email}\nAddress: ${address}\nQuestion: ${question}`;
+    let waUrl = `https://wa.me/91XXXXXXXX?text=${encodeURIComponent(msg)}`;
+    window.open(waUrl,"_blank");
+  }
+}
+</script>
