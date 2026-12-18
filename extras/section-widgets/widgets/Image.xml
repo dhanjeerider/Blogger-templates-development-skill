@@ -1,0 +1,41 @@
+<b:widget id='Image1' locked='false' title='Img title' type='Image' visible='true'>
+    <b:widget-settings>
+      <b:widget-setting name='displayUrl'><![CDATA[https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1600&h=900&q=82]]></b:widget-setting>
+      <b:widget-setting name='displayHeight'>900</b:widget-setting>
+      <b:widget-setting name='sectionWidth'>0</b:widget-setting>
+      <b:widget-setting name='shrinkToFit'>false</b:widget-setting>
+      <b:widget-setting name='displayWidth'>1600</b:widget-setting>
+      <b:widget-setting name='link'>#link</b:widget-setting>
+      <b:widget-setting name='caption'>Caption </b:widget-setting>
+    </b:widget-settings>
+    <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+  <b:include cond='data:shrinkToFit' name='shrinkToFitStyle'/>
+</b:includable>
+    <b:includable id='content'>
+  <div class='widget-content'>
+    <b:tag cond='data:link' expr:href='data:link' name='a'>
+      <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
+        <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
+        <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
+        <b:attr cond='data:sourceSet' name='loading' value='lazy'/>
+        <b:attr cond='data:shrinkToFit' name='class' value='image-widget-shrink-to-fit'/>
+      </img>
+    </b:tag>
+    <br/>
+    <b:if cond='data:caption'>
+      <span class='caption'><data:caption/></span>
+    </b:if>
+  </div>
+</b:includable>
+    <b:includable id='shrinkToFitStyle'>
+  <style type='text/css'>
+    .image-widget-shrink-to-fit {
+      max-width: 100%;
+      height: auto;
+      object-fit: scale-down;
+    }
+  </style>
+</b:includable>
+  </b:widget>
