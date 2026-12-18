@@ -1,3 +1,7 @@
+## Quick access for AI agents
+
+[SKILL.md](SKILL.md) · [Starter XML](templates/starter.xml) · [Native widgets](widgets/README.md) · [Sections](sections/README.md) · [Custom widgets](custom-widgets/README.md)
+
 <div align="center">
 
 # Blogger Theme Developer Skill
@@ -3165,4 +3169,4 @@ var labelArray = [
 
 ## Native Blogger widget export reference
 
-Before customizing native gadgets, consult [original v2 widget XML and section notes](extras/section-widgets/README.md). The collection contains 20 native widget blocks with settings and includables, 13 section scaffolds and per-widget compatibility notes. Prefer these source patterns over browser-rendered HTML; preserve inherited runtime dependencies, reset sample settings and test legacy integrations separately.
+Before customizing native gadgets, consult [original v2 widget XML and section notes](widgets/README.md). The collection contains 20 native widget blocks with settings and includables, 13 section scaffolds and per-widget compatibility notes. Prefer these source patterns over browser-rendered HTML; preserve inherited runtime dependencies, reset sample settings and test legacy integrations separately.

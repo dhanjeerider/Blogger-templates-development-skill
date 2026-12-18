@@ -1,0 +1,14 @@
+<script>
+(function(){
+  function init(){
+    document.querySelectorAll('a[href]').forEach(function(a){
+      let url;
+      try{url=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
+      if(!['http:','https:'].includes(url.protocol)||url.origin===location.origin)return;
+      a.target='_blank';
+      a.relList.add('nofollow','noopener','noreferrer');
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
