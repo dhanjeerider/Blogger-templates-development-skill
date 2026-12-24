@@ -1,0 +1,89 @@
+ <style>#google_translate_element{padding:0;}
+body{top:0!important}
+font{background:transparent!important;box-shadow:none!important}
+.goog-te-gadget-simple img,.goog-te-gadget-simple .VIpgJd-ZVi9od-xl07Ob-lTBxed span,#goog-gt-tt,.VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}
+iframe.skiptranslate{border-left:none!important;border-top:none!important;border-bottom:none!important;border-right:none!important;border:none;box-shadow:none}
+.goog-te-gadget-simple{background-color:transparent!important;background:url("https://upload.wikimedia.org/wikipedia/commons/d/d7/Google_Translate_logo.svg") center / 12px no-repeat;-webkit-transition:all .2s ease;transition:all .2s ease;background-size: 20px 20px;display:inline-block;font-weight:400;line-height: 1.8;padding:0 6px;text-align:center;white-space:nowrap;vertical-align: middle;-ms-touch-action: manipulation;touch-action:manipulation;cursor:pointer;-webkit-user-select: none;-moz-user-select:none;-ms-user-select:none;user-select:none;border-left:none!important;border-top:none!important;border-bottom:none!important;border-right:none!important;border-radius: 4px}
+body{top:0!important}
+.goog-te-banner-frame,#goog-gt-tt{display:none!important}
+</style>
+
+<div id="google_translate_element" style="display:none"></div>
+
+<script>
+(function(){
+
+/* ======================
+   TARGET LANGUAGE
+====================== */
+function getTargetLanguage(){
+  var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  var lang = (navigator.language||"en").split("-")[0];
+
+  if (tz.indexOf("Calcutta")>-1 || tz.indexOf("Kolkata")>-1) return "hi";
+  if (tz.indexOf("Dhaka")>-1) return "bn";
+  if (tz.indexOf("Karachi")>-1) return "ur";
+  if (tz.indexOf("Jakarta")>-1) return "id";
+  if (tz.indexOf("Bangkok")>-1) return "th";
+  if (tz.indexOf("Tokyo")>-1) return "ja";
+  if (tz.indexOf("Seoul")>-1) return "ko";
+  if (tz.indexOf("Shanghai")>-1 || tz.indexOf("Beijing")>-1) return "zh-CN";
+  if (tz.indexOf("Dubai")>-1 || tz.indexOf("Riyadh")>-1) return "ar";
+  if (tz.indexOf("Paris")>-1) return "fr";
+  if (tz.indexOf("Berlin")>-1) return "de";
+  if (tz.indexOf("Rome")>-1) return "it";
+  if (tz.indexOf("Madrid")>-1) return "es";
+  if (tz.indexOf("Moscow")>-1) return "ru";
+  if (tz.indexOf("Sao_Paulo")>-1) return "pt";
+
+  return lang;
+}
+
+/* ======================
+   INIT TRANSLATE
+====================== */
+window.googleTranslateElementInit = function(){
+  new google.translate.TranslateElement(
+    {pageLanguage:'en',autoDisplay:false},
+    'google_translate_element'
+  );
+
+  var lang = getTargetLanguage();
+  if (lang==="en") return;
+
+  var i=0;
+  var t=setInterval(function(){
+    var combo=document.querySelector(".goog-te-combo");
+    if(combo){
+      combo.value=lang;
+      combo.dispatchEvent(new Event("change"));
+      clearInterval(t);
+    }
+    if(++i>30) clearInterval(t);
+  },300);
+};
+
+/* ======================
+   LAZY LOAD (SAFE)
+====================== */
+var loaded=false;
+function loadTranslate(){
+  if(loaded) return;
+  loaded=true;
+  var s=document.createElement("script");
+  s.src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+  s.async=true;
+  document.body.appendChild(s);
+}
+
+/* MULTIPLE TRIGGERS */
+["scroll","click","mousemove","touchstart"].forEach(function(e){
+  window.addEventListener(e,loadTranslate,{once:true});
+});
+
+/* FAILSAFE: auto load after 3s */
+setTimeout(loadTranslate,3000);
+
+})();
+</script>
+  
