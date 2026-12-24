@@ -1,0 +1,38 @@
+<p id="samay"></p>
+<script>
+let date = new Date();
+let hour = date.getHours();
+let heading = document.querySelector("#samay");
+if (hour > 5 && hour < 12) {
+  heading.innerText = "good morning";
+}
+else if (hour > 11 && hour < 16){
+  heading.innerText = "good afternoon";   
+}
+else if (hour > 15 && hour < 20){
+  heading.innerText = "good evening";   
+}
+else {
+  heading.innerText = "good night";  
+}
+console.log(hour);
+document.location
+</script>
+<style>
+    #samay{
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        text-transform: capitalize;
+        font-size: 16px;
+        max-width: 150px;
+        margin: auto;
+        padding: 8px;
+        font-family:open sans;
+        border-radius: 20px;
+        border: 1px solid #ccc; 
+        color: black;}
+</style>
+
+  
+ 
