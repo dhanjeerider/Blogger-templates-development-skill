@@ -1,0 +1,51 @@
+<b:defaultmarkup type='LinkList'>
+  <b:includable id='main'>
+    <nav class='widget-content'>
+      <b:loop values='data:links' var='link'>
+        <a expr:href='data:link.target'>
+          <data:link.name/>
+        </a>
+      </b:loop>
+    </nav>
+  </b:includable>
+</b:defaultmarkup>
+
+<b:defaultmarkup type='Label'>
+  <b:includable id='main'>
+    <div class='label-list'>
+      <b:loop values='data:labels' var='label'>
+        <a expr:href='data:label.url'>
+          <data:label.name/>
+        </a>
+      </b:loop>
+    </div>
+  </b:includable>
+</b:defaultmarkup>
+
+<b:defaultmarkup type='PopularPosts'>
+  <b:includable id='main'>
+    <div class='popular-posts'>
+      <b:loop values='data:posts' var='post'>
+        <article>
+          <a expr:href='data:post.href'>
+            <data:post.title/>
+          </a>
+        </article>
+      </b:loop>
+    </div>
+  </b:includable>
+</b:defaultmarkup>
+<b:defaultmarkup type='Image'>
+  <b:includable id='main'>
+    <div class='image-widget'>
+      <a expr:href='data:link'>
+        <img expr:src='data:sourceUrl'
+             expr:alt='data:title'
+             loading='lazy'/>
+      </a>
+      <b:if cond='data:title'>
+        <p><data:title/></p>
+      </b:if>
+    </div>
+  </b:includable>
+</b:defaultmarkup>
