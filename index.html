@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f4">
+    <meta name="description" content="Build, lint, and safely preview custom HTML widgets for Google Blogger. A practical workbench grounded in real Blogger widget examples.">
+    <title>WidgetLab — the Blogger widget workbench</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2319211d'/%3E%3Cpath fill='%23d8fa76' d='M9 23h5v9H9zm9-11h5v20h-5zm9 6h5v14h-5z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="assets/landing.css">
+    <script src="assets/landing.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="#top" aria-label="WidgetLab home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>widget<span class="brand-light">lab</span></span>
+          <span class="brand-beta">FOR BLOGGER</span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span>
+        </button>
+        <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+          <a href="#workbench">Workbench</a>
+          <a href="#features">What it checks</a>
+          <a href="#library">Widget library</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="button button-small button-dark nav-cta" href="#workbench">Try it free <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero section-pad" id="top">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="pulse-dot"></span> MADE FOR BLOGGER BUILDERS</div>
+              <h1>Your next Blogger widget.<br><span>Tested before it ships.</span></h1>
+              <p class="hero-lede">Paste custom HTML. Catch the easy-to-miss stuff. See it run in a sandboxed preview — without touching your live blog.</p>
+              <div class="hero-actions">
+                <a class="button button-dark" href="#workbench">Open the workbench <span aria-hidden="true">↘</span></a>
+                <a class="text-link" href="#library">Explore the widget library <span aria-hidden="true">→</span></a>
+              </div>
+              <div class="hero-proof">
+                <span class="avatar-stack" aria-hidden="true"><i>W</i><i>B</i><i>&lt;/&gt;</i></span>
+                <span>Built around real Blogger snippets<br><strong>19 custom widgets · 20 native widget examples</strong></span>
+              </div>
+            </div>
+            <div class="hero-visual" aria-label="Illustration of a Blogger widget being checked and previewed">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="float-chip chip-top"><span class="chip-check">✓</span> HTML checked</div>
+              <div class="float-chip chip-bottom"><span class="chip-spark">✳</span> Isolated preview</div>
+              <div class="mini-window">
+                <div class="window-bar"><span class="window-dots"><i></i><i></i><i></i></span><span>widget-preview.html</span><span class="window-live"><i></i> LIVE</span></div>
+                <div class="mini-content">
+                  <div class="mini-code">
+                    <div><span class="ln">01</span><span class="syntax-purple">&lt;div</span> <span class="syntax-blue">class</span>=<span class="syntax-green">"post-card"</span><span class="syntax-purple">&gt;</span></div>
+                    <div><span class="ln">02</span>  <span class="syntax-purple">&lt;h3&gt;</span>Made for readers<span class="syntax-purple">&lt;/h3&gt;</span></div>
+                    <div><span class="ln">03</span>  <span class="syntax-purple">&lt;button</span> <span class="syntax-blue">type</span>=<span class="syntax-green">"button"</span><span class="syntax-purple">&gt;</span></div>
+                    <div><span class="ln">04</span>    Explore the post</div>
+                    <div><span class="ln">05</span>  <span class="syntax-purple">&lt;/button&gt;</span></div>
+                    <div><span class="ln">06</span><span class="syntax-purple">&lt;/div&gt;</span></div>
+                  </div>
+                  <div class="mini-result">
+                    <span class="mini-result-label">PREVIEW</span>
+                    <div class="preview-card">
+                      <div class="preview-card-icon"><span></span><span></span><span></span></div>
+                      <small>YOUR NEXT READ</small>
+                      <strong>Make room for<br>the good stuff.</strong>
+                      <span class="preview-card-button">Explore the post <b>↗</b></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="mini-footer"><span class="mini-status"><i></i> Preview ready</span><span>Sandbox on <b>↗</b></span></div>
+              </div>
+              <span class="hero-scribble" aria-hidden="true">less guesswork, more good widgets <b>↗</b></span>
+            </div>
+          </div>
+          <div class="hero-note"><span aria-hidden="true">✳</span> No sign-up. No code uploads. Your draft stays in this browser.</div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Repository resources">
+        <div class="container trust-content">
+          <span class="trust-label">A practical toolkit, not another theme builder</span>
+          <span><b>19</b> custom snippets</span>
+          <span><b>20</b> native widget patterns</span>
+          <span><b>33</b> layout sections</span>
+          <span><b>12</b> technical guides</span>
+        </div>
+      </section>
+
+      <section class="workbench-section section-pad" id="workbench">
+        <div class="container">
+          <div class="section-heading workbench-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-number">01</span> THE WIDGET WORKBENCH</div>
+              <h2>From pasted code<br>to <span>preview-ready.</span></h2>
+            </div>
+            <p>A quick, local-first sanity check for Blogger HTML gadgets and template XML. Make a change, run it again, keep your live blog out of the loop.</p>
+          </div>
+          <div class="workbench-shell">
+            <div class="workbench-topbar">
+              <div class="workbench-brand"><span class="brand-mark mini-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>WidgetLab <i>/</i> Playground</span></div>
+              <label class="sample-label" for="sample-select">START WITH A SAMPLE</label>
+              <select id="sample-select" aria-label="Load a sample widget">
+                <option value="accessible">Accessible card</option>
+                <option value="copy">Copy-code button</option>
+                <option value="links">External link helper</option>
+                <option value="summary">AI summary links</option>
+                <option value="blank">Start from scratch</option>
+              </select>
+              <button class="icon-button reset-button" id="reset-button" type="button" title="Restore the selected sample">Reset</button>
+            </div>
+            <div class="workbench-main">
+              <section class="editor-panel" aria-labelledby="editor-heading">
+                <div class="panel-heading">
+                  <div><span class="panel-indicator indicator-code"></span><h3 id="editor-heading">Widget source</h3><span class="file-pill" id="file-pill">HTML</span></div>
+                  <span class="privacy-label"><span aria-hidden="true">●</span> LOCAL ONLY</span>
+                </div>
+                <label for="widget-code" class="visually-hidden">Paste a custom Blogger widget or template XML</label>
+                <textarea id="widget-code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="editor-hint" placeholder="Paste a custom HTML widget or Blogger XML here…"></textarea>
+                <div class="editor-meta"><span id="editor-hint">HTML widgets and Blogger XML · saved in this browser</span><span id="code-stats">0 lines · 0 chars</span></div>
+                <div class="editor-actions">
+                  <button class="button button-run" id="run-check" type="button"><span aria-hidden="true">▶</span> Check &amp; preview</button>
+                  <button class="button button-quiet" id="copy-code" type="button" aria-label="Copy widget source">Copy code <span aria-hidden="true">↗</span></button>
+                  <span class="run-hint" id="run-hint">Runs in an isolated browser frame</span>
+                </div>
+              </section>
+              <div class="workbench-divider" aria-hidden="true"></div>
+              <section class="results-panel" aria-label="Widget validation results">
+                <div class="panel-heading results-heading">
+                  <div><span class="panel-indicator indicator-check"></span><h3>Quick checks</h3></div>
+                  <span class="result-count" id="result-count">READY</span>
+                </div>
+                <div class="results-summary" id="results-summary" aria-live="polite">
+                  <div class="summary-icon" id="summary-icon" aria-hidden="true">✓</div>
+                  <div><strong id="summary-title">Ready when you are</strong><p id="summary-text">Run the checker to inspect your widget and refresh the preview.</p></div>
+                </div>
+                <div class="issue-list" id="issue-list" aria-live="polite" aria-label="Check results"></div>
+                <div class="check-footnote"><span aria-hidden="true">ⓘ</span> Static checks catch common issues; they don't execute Blogger's template engine.</div>
+              </section>
+            </div>
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <div class="preview-title"><span class="panel-indicator indicator-preview"></span><h3>Live preview</h3><span class="preview-address">your-widget · sandbox</span></div>
+                <div class="preview-tools">
+                  <div class="device-switch" role="group" aria-label="Preview width">
+                    <button class="device-button is-active" id="desktop-view" type="button" aria-pressed="true" aria-label="Desktop preview"><span class="desktop-icon" aria-hidden="true"></span></button>
+                    <button class="device-button" id="mobile-view" type="button" aria-pressed="false" aria-label="Mobile preview"><span class="mobile-icon" aria-hidden="true"></span></button>
+                  </div>
+                  <button class="icon-button refresh-preview" id="refresh-preview" type="button"><span aria-hidden="true">↻</span> Refresh</button>
+                </div>
+              </div>
+              <div class="frame-stage" id="frame-stage">
+                <div class="frame-top"><span><i></i> Widget preview</span><span class="frame-view-label" id="frame-view-label">RESPONSIVE · DESKTOP</span></div>
+                <iframe id="widget-preview" title="Isolated preview of your Blogger widget" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+                <div class="preview-caption"><span><b>◈</b> Sandboxed with scripts isolated</span><span>Remote requests are blocked</span></div>
+              </div>
+            </div>
+            <div class="workbench-bottom"><span><b>✓</b> Nothing gets published</span><span><b>✓</b> No Blogger credentials needed</span><span><b>✓</b> Clear your draft whenever you like</span><button id="clear-draft" type="button">Clear saved draft <span aria-hidden="true">→</span></button></div>
+          </div>
+          <p class="workbench-disclaimer">Preview is a browser simulation, not a Blogger installation. Blogger data tags, widget rendering and server-side features need a real test blog.</p>
+        </div>
+      </section>
+
+      <section class="features-section section-pad" id="features">
+        <div class="container">
+          <div class="section-heading centered-heading">
+            <div class="eyebrow"><span class="eyebrow-number">02</span> SMALL CHECKS. FEWER SURPRISES.</div>
+            <h2>Made for the details<br><span>widgets live or die on.</span></h2>
+            <p>Not a full browser lab. A focused first pass for the markup Blogger builders actually paste.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card feature-lime">
+              <div class="feature-icon" aria-hidden="true"><span>&lt;/&gt;</span></div>
+              <span class="feature-kicker">01 / MARKUP</span>
+              <h3>Spot the obvious<br>before Blogger does.</h3>
+              <p>Check parseable XML, duplicate IDs, incomplete full templates and layout sections with the wrong children.</p>
+              <div class="feature-code"><span class="feature-code-dot"></span> <code>&lt;b:section&gt; → &lt;b:widget&gt;</code><span class="feature-pass">✓</span></div>
+            </article>
+            <article class="feature-card feature-blue">
+              <div class="feature-icon" aria-hidden="true"><span>◉</span></div>
+              <span class="feature-kicker">02 / ACCESSIBILITY</span>
+              <h3>Give every visitor<br>a way in.</h3>
+              <p>Flag common misses: unlabeled controls, images without alt text, unnamed buttons and links with no text.</p>
+              <div class="feature-code"><span class="feature-code-dot"></span> <code>button → needs a name</code><span class="feature-warn">!</span></div>
+            </article>
+            <article class="feature-card feature-peach">
+              <div class="feature-icon" aria-hidden="true"><span>↗</span></div>
+              <span class="feature-kicker">03 / PREVIEW</span>
+              <h3>Try the widget<br>without the risk.</h3>
+              <p>See HTML and inline CSS/JavaScript inside a restricted iframe, separate from the parent page.</p>
+              <div class="feature-code"><span class="feature-code-dot"></span> <code>iframe → sandboxed</code><span class="feature-pass">✓</span></div>
+            </article>
+            <article class="feature-card feature-lavender">
+              <div class="feature-icon" aria-hidden="true"><span>↯</span></div>
+              <span class="feature-kicker">04 / TRUST</span>
+              <h3>Your draft stays<br>where you wrote it.</h3>
+              <p>No account, upload or API key. The optional draft autosaves to local browser storage on this device.</p>
+              <div class="feature-code"><span class="feature-code-dot"></span> <code>your browser → your code</code><span class="feature-pass">✓</span></div>
+            </article>
+          </div>
+          <div class="features-note"><span aria-hidden="true">✳</span><p><strong>Clear about the limits.</strong> A static checker can't verify live Blogger data, external integrations, SEO field values or whether an untrusted snippet is safe. Treat its warnings as a useful first pass.</p></div>
+        </div>
+      </section>
+
+      <section class="library-section section-pad" id="library">
+        <div class="container">
+          <div class="library-intro">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-number">03</span> THE COLLECTION BEHIND THE TOOL</div>
+              <h2>Real patterns.<br><span>Useful starting points.</span></h2>
+            </div>
+            <p>The workbench lives alongside a growing set of Blogger-native examples and practical notes. Browse the source, adapt a snippet, test it above.</p>
+          </div>
+          <div class="library-board">
+            <div class="library-main">
+              <div class="library-main-top"><span class="library-icon library-icon-dark" aria-hidden="true">✳</span><span class="library-type">CUSTOM HTML / JS</span><span class="library-count">19 SNIPPETS</span></div>
+              <h3>Small widgets, thoughtful details.</h3>
+              <p>Accessibility controls, AI summary links, copy-code buttons, lazy loading, social links and more.</p>
+              <div class="widget-tags"><span>Accessibility + TTS</span><span>Copy code</span><span>AI summary</span><span>Lazy-load</span><span>More in the repo ↗</span></div>
+              <div class="library-lines" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="library-side">
+              <article class="library-tile tile-peach">
+                <div class="library-main-top"><span class="library-icon" aria-hidden="true">⌘</span><span class="library-type">BLOGGER NATIVE</span><span class="library-count">20 PATTERNS</span></div>
+                <h3>Know your widgets.</h3><p>Original widget v2 export blocks, settings and local includables.</p><a href="widgets/README.md">Browse native widgets <span aria-hidden="true">↗</span></a>
+              </article>
+              <article class="library-tile tile-blue">
+                <div class="library-main-top"><span class="library-icon" aria-hidden="true">▦</span><span class="library-type">EDITABLE LAYOUTS</span><span class="library-count">33 SECTIONS</span></div>
+                <h3>Build a layout that fits.</h3><p>Header, navigation, article, sidebar and footer section examples.</p><a href="sections/README.md">Browse layout sections <span aria-hidden="true">↗</span></a>
+              </article>
+            </div>
+          </div>
+          <div class="resource-row">
+            <a href="SKILL.md"><span class="resource-icon">✳</span><span><strong>The Blogger developer skill</strong><small>Start with the rules that save you rework</small></span><span class="resource-arrow">↗</span></a>
+            <a href="references/00-data-cheatsheet.md"><span class="resource-icon resource-icon-blue">{ }</span><span><strong>Dynamic data cheat sheet</strong><small>Data objects, expressions and scope</small></span><span class="resource-arrow">↗</span></a>
+            <a href="references/06-qa-debugging.md"><span class="resource-icon resource-icon-orange">✓</span><span><strong>QA &amp; debugging guide</strong><small>Test beyond a local XML parse</small></span><span class="resource-arrow">↗</span></a>
+            <a href="templates/starter.xml"><span class="resource-icon resource-icon-purple">&lt;/&gt;</span><span><strong>Modern starter template</strong><small>Get a valid base for your next theme</small></span><span class="resource-arrow">↗</span></a>
+          </div>
+          <p class="library-caveat">Some reference snippets are incomplete or require real services. Check each snippet's README status before installing; payments and country blocking are not ready-to-use integrations.</p>
+        </div>
+      </section>
+
+      <section class="workflow-section section-pad">
+        <div class="container workflow-grid">
+          <div class="workflow-copy">
+            <div class="eyebrow"><span class="eyebrow-number">04</span> THE CALM WAY TO SHIP</div>
+            <h2>Try it here.<br><span>Trust it on a test blog.</span></h2>
+            <p>Use the workbench to catch markup and accessibility basics. When the widget looks right, try it on a disposable Blogger blog before touching a production theme.</p>
+            <a class="text-link" href="references/06-qa-debugging.md">See the Blogger QA checklist <span aria-hidden="true">→</span></a>
+          </div>
+          <ol class="workflow-steps">
+            <li><span class="step-number">01</span><div><strong>Paste your snippet</strong><p>Start with a library sample or bring the HTML gadget you're working on.</p></div><span class="step-check">✓</span></li>
+            <li><span class="step-number">02</span><div><strong>Check &amp; preview</strong><p>Review static warnings and see what the markup looks like in isolation.</p></div><span class="step-check">✓</span></li>
+            <li><span class="step-number">03</span><div><strong>Test on a Blogger draft</strong><p>Confirm real data, gadget editing, mobile pages, and server behavior.</p></div><span class="step-check">↗</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="faq-section section-pad" id="faq">
+        <div class="container faq-grid">
+          <div class="faq-intro">
+            <div class="eyebrow"><span class="eyebrow-number">05</span> GOOD TO KNOW</div>
+            <h2>Useful, not<br><span>overpromised.</span></h2>
+            <p>A few straight answers before you paste anything in.</p>
+          </div>
+          <div class="faq-list">
+            <details><summary>Does this run Blogger's template engine?<span aria-hidden="true">+</span></summary><p>No. It checks HTML/XML structure and shows a synthetic preview. Blogger <code>data:</code> values, <code>b:</code> conditions and native widget behavior only run on Blogger. Use a disposable test blog for integration testing.</p></details>
+            <details><summary>Does my code leave my device?<span aria-hidden="true">+</span></summary><p>The checker does not upload your draft to a server. Your in-progress draft can be saved in this browser's local storage. The preview iframe blocks network connections and shares no storage or same-origin access with this page.</p></details>
+            <details><summary>What does “sandboxed preview” mean?<span aria-hidden="true">+</span></summary><p>Preview scripts run inside an iframe without access to the parent page, its origin or its storage. The preview blocks remote requests and forms. Don't treat a local preview as a security certification of third-party code.</p></details>
+            <details><summary>Can I paste a full Blogger XML theme?<span aria-hidden="true">+</span></summary><p>Yes. The workbench attempts XML parsing and checks common structural rules such as duplicate IDs and section children. It does not verify Blogger's private runtime, theme upload acceptance or Layout editor compatibility.</p></details>
+            <details><summary>Is everything in the widget collection production-ready?<span aria-hidden="true">+</span></summary><p>No. The collection clearly marks incomplete examples. Payment and country-block snippets are not ready for installation, and external or AI integrations require their own review and live testing.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-section">
+        <div class="container closing-inner">
+          <div><span class="closing-spark" aria-hidden="true">✳</span><h2>Make the next widget<br><span>your best one yet.</span></h2><p>A practical Blogger toolkit, ready when your code is.</p></div>
+          <a class="button button-lime" href="#workbench">Try the workbench <span aria-hidden="true">↗</span></a>
+          <span class="closing-doodle doodle-one" aria-hidden="true">✳</span><span class="closing-doodle doodle-two" aria-hidden="true">✳</span>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>widget<span class="brand-light">lab</span></span></a><p>A focused workbench for the Blogger builder in you.</p></div>
+        <div class="footer-links"><div><strong>EXPLORE</strong><a href="#workbench">Workbench</a><a href="#features">What it checks</a><a href="#library">Widget library</a></div><div><strong>RESOURCES</strong><a href="SKILL.md">Developer skill</a><a href="references/02-widget-catalog.md">Widget catalog</a><a href="references/06-qa-debugging.md">QA checklist</a></div><div><strong>THE FINE PRINT</strong><a href="#faq">Local-first preview</a><a href="#faq">Blogger limitations</a><a href="custom-widgets/README.md">Widget status</a></div></div>
+      </div>
+      <div class="container footer-bottom"><span>Made for Blogger builders. Keep your live blog safe.</span><a href="https://github.com/dhanjeerider/Blogger-templates-development-skill" target="_blank" rel="noopener noreferrer">Built on the open-source Blogger skill <span aria-hidden="true">↗</span></a></div>
+    </footer>
+  </body>
+</html>
