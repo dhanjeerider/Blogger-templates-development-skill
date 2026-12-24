@@ -1,0 +1,22 @@
+<script>
+document.addEventListener(&quot;DOMContentLoaded&quot;, function() {
+  var lazyloadStyle = function() {
+    var style = document.createElement(&#39;link&#39;);
+    style.href = &#39;https://site-assets.fontawesome.com/releases/v6.2.1/css/all.css&#39;;
+    style.rel = &#39;stylesheet&#39;;
+    document.head.appendChild(style);
+  };
+
+  var lazyload = function() {
+    if (window.pageYOffset &gt; 10) { // change the value of 100 to determine when to load the style sheet
+      lazyloadStyle();
+      window.removeEventListener(&#39;scroll&#39;, lazyload);
+    }
+  };
+
+  window.addEventListener(&#39;scroll&#39;, lazyload);
+});
+</script>
+
+         
+            
