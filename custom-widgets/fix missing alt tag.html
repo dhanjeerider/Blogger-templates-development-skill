@@ -1,0 +1,16 @@
+ <script>
+window.addEventListener('DOMContentLoaded', function() {
+  // Get all the image elements in the blog post content
+  var images = document.querySelectorAll('img');
+
+  // Get the post title
+  var postTitle = document.querySelector('.entry-title').textContent;
+
+  // Loop through each image and set the alt text if it's not already set
+  for (var i = 0; i < images.length; i++) {
+    if (!images[i].hasAttribute('alt') || images[i].getAttribute('alt').trim() === '') {
+      images[i].setAttribute('alt', postTitle);
+    }
+  }
+});
+</script> 
