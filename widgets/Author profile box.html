@@ -1,0 +1,4 @@
+<b:widget id='Profile1' locked='false' title='Author Profile (automatic)' type='Profile' visible='true'>
+<b:widget-settings><b:widget-setting name='showaboutme'>true</b:widget-setting><b:widget-setting name='showlocation'>false</b:widget-setting></b:widget-settings>
+<b:includable id='main'><div aria-hidden='true' class='dl-profile-data'><b:if cond='data:authorPhoto.image'><img class='dl-profile-img' decoding='async' alt='Author' expr:src='data:authorPhoto.image' height='80' loading='lazy' referrerpolicy='no-referrer' width='80'/></b:if><span class='dl-profile-name'><data:displayname/></span><b:if cond='data:aboutme'><span class='dl-profile-bio'><data:aboutme/></span></b:if></div></b:includable>
+</b:widget>
